@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استبيان رضا المرضى – عيادة الأسنان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.25);
+    }
+
+    header .icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .question-card:focus-within {
+      border-color: var(--primary);
+    }
+
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    .required-star {
+      color: #ef4444;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .option-label:hover {
+      background-color: #f1f5f9;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      margin-left: 12px;
+      cursor: pointer;
+    }
+
+    .option-label:has(input:checked) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Scale Ratings (1-5 and 1-10) */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .scale-grid.ten {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    @media (min-width: 520px) {
+      .scale-grid.ten {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .scale-item {
+      position: relative;
+    }
+
+    .scale-item input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .scale-item span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scale-item input:checked + span {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #thankYouScreen {
+      display: none;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    }
+
+    #thankYouScreen .check-circle {
+      width: 68px;
+      height: 68px;
+      background: #d1fae5;
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 18px;
+    }
+
+    #thankYouScreen h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    #thankYouScreen p {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="icon">🦷</span>
+      <h1>استبيان رضا المرضى – عيادة الأسنان</h1>
+      <p>رأيك يهمنا لتطوير خدماتنا وتقديم أفضل رعاية صحية لك ولعائلتك</p>
+    </header>
+
+    <form id="surveyForm">
+      <!-- Q1 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">1</span>كيف كانت تجربتك في حجز الموعد والتواصل مع موظفي الاستقبال؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q1" value="ممتازة" required> ممتازة</label>
+          <label class="option-label"><input type="radio" name="q1" value="جيدة جداً"> جيدة جداً</label>
+          <label class="option-label"><input type="radio" name="q1" value="متوسطة"> متوسطة</label>
+          <label class="option-label"><input type="radio" name="q1" value="تحتاج إلى تحسين"> تحتاج إلى تحسين</label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">2</span>ما مدى رضاك عن مدة الانتظار قبل الدخول إلى غرفة الكشف؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q2" value="راضٍ جداً – دخلت في الموعد المحدد" required> راضٍ جداً – دخلت في الموعد المحدد</label>
+          <label class="option-label"><input type="radio" name="q2" value="راضٍ إلى حدٍ ما"> راضٍ إلى حدٍ ما</label>
+          <label class="option-label"><input type="radio" name="q2" value="غير راضٍ – الانتظار كان طويلاً"> غير راضٍ – الانتظار كان طويلاً</label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">3</span>كيف تقيّم مستوى النظافة والتعقيم في العيادة وأدوات الفحص؟<span class="required-star">*</span></div>
+        <div class="scale-grid">
+          <label class="scale-item"><input type="radio" name="q3" value="1" required><span>1</span></label>
+          <label class="scale-item"><input type="radio" name="q3" value="2"><span>2</span></label>
+          <label class="scale-item"><input type="radio" name="q3" value="3"><span>3</span></label>
+          <label class="scale-item"><input type="radio" name="q3" value="4"><span>4</span></label>
+          <label class="scale-item"><input type="radio" name="q3" value="5"><span>5</span></label>
+        </div>
+        <div class="scale-labels">
+          <span>1 = ضعيف</span>
+          <span>5 = ممتاز</span>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">4</span>هل قام الطبيب بشرح حالتك وخطة العلاج بوضوح قبل البدء؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q4" value="نعم، بشكل واضح ومفصّل" required> نعم، بشكل واضح ومفصّل</label>
+          <label class="option-label"><input type="radio" name="q4" value="إلى حدٍ ما"> إلى حدٍ ما</label>
+          <label class="option-label"><input type="radio" name="q4" value="لا، لم يكن الشرح كافياً"> لا، لم يكن الشرح كافياً</label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">5</span>ما مدى شعورك بالراحة والاهتمام من قِبل الطبيب والطاقم المساعد أثناء العلاج؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q5" value="مرتاح جداً" required> مرتاح جداً</label>
+          <label class="option-label"><input type="radio" name="q5" value="مرتاح"> مرتاح</label>
+          <label class="option-label"><input type="radio" name="q5" value="متوتر / غير مرتاح"> متوتر / غير مرتاح</label>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">6</span>كيف تقيّم جودة العلاج والنتيجة النهائية للجلسة؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q6" value="ممتازة" required> ممتازة</label>
+          <label class="option-label"><input type="radio" name="q6" value="جيدة جداً"> جيدة جداً</label>
+          <label class="option-label"><input type="radio" name="q6" value="متوسطة"> متوسطة</label>
+          <label class="option-label"><input type="radio" name="q6" value="ضعيفة"> ضعيفة</label>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">7</span>ما رأيك في تكلفة الخدمات العلاجية مقارنةً بجودة الرعاية المقدمة؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q7" value="مناسبة جداً" required> مناسبة جداً</label>
+          <label class="option-label"><input type="radio" name="q7" value="مقبولة"> مقبولة</label>
+          <label class="option-label"><input type="radio" name="q7" value="مرتفعة نوعاً ما"> مرتفعة نوعاً ما</label>
+          <label class="option-label"><input type="radio" name="q7" value="مرتفعة جداً"> مرتفعة جداً</label>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">8</span>كيف تعرفت على عيادتنا لأول مرة؟<span class="required-star">*</span></div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q8" value="ترشيح من صديق أو قريب" required> ترشيح من صديق أو قريب</label>
+          <label class="option-label"><input type="radio" name="q8" value="وسائل التواصل الاجتماعي"> وسائل التواصل الاجتماعي (فيسبوك / إنستغرام / تيك توك)</label>
+          <label class="option-label"><input type="radio" name="q8" value="بحث جوجل أو خرائط جوجل"> بحث جوجل أو خرائط جوجل</label>
+          <label class="option-label"><input type="radio" name="q8" value="بالقرب من السكن / لافتة العيادة"> بالقرب من السكن / لافتة العيادة</label>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">9</span>ما مدى احتمالية أن ترشّح عيادتنا لعائلتك وأصدقائك؟ (من 1 إلى 10)<span class="required-star">*</span></div>
+        <div class="scale-grid ten">
+          <label class="scale-item"><input type="radio" name="q9" value="1" required><span>1</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="2"><span>2</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="3"><span>3</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="4"><span>4</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="5"><span>5</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="6"><span>6</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="7"><span>7</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="8"><span>8</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="9"><span>9</span></label>
+          <label class="scale-item"><input type="radio" name="q9" value="10"><span>10</span></label>
+        </div>
+        <div class="scale-labels">
+          <span>1 = غير محتمل إطلاقاً</span>
+          <span>10 = بالتأكيد سأرشحها</span>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">10</span>هل لديك أي ملاحظات أو اقتراحات تود مشاركتها لتحسين خدماتنا؟ (اختياري)</div>
+        <textarea name="q10" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">إرسال التقييم</button>
+    </form>
+
+    <div id="thankYouScreen">
+      <div class="check-circle">✓</div>
+      <h2>شكراً لك على وقتك ومشاركتك!</h2>
+      <p>تم استلام تقييمك بنجاح. نتمنى لك دوام الصحة والابتسامة الدائمة.</p>
+    </div>
+  </div>
+
+  <script>
+    // ضع رابط Google Apps Script Web App هنا لحفظ الإجابات في Google Sheet
+    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    const form = document.getElementById("surveyForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const thankYouScreen = document.getElementById("thankYouScreen");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.timestamp = new Date().toLocaleString("ar-EG");
+
+      try {
+        if (SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        form.style.display = "none";
+        thankYouScreen.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        alert("حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال التقييم";
+      }
+    });
+  </script>
+</body>
+</html>
