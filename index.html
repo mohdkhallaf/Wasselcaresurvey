@@ -406,7 +406,7 @@
 
   <script>
     // ضع رابط Google Apps Script Web App هنا لحفظ الإجابات في Google Sheet
-    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    const SCRIPT_URL = https://script.google.com/macros/s/AKfycbzHi2cTpg5_AyzmaVtd8h41en8hrFAI4KTHxhS4yK7ugTGY6CwByL4Oq5AoJksh7vIk/exec;
 
     const form = document.getElementById("surveyForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -422,7 +422,7 @@
       payload.timestamp = new Date().toLocaleString("ar-EG");
 
       try {
-        if (SCRIPT_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        if (SCRIPT_URL !== https://script.google.com/macros/s/AKfycbzHi2cTpg5_AyzmaVtd8h41en8hrFAI4KTHxhS4yK7ugTGY6CwByL4Oq5AoJksh7vIk/exec {
           await fetch(SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
